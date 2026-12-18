@@ -1,0 +1,312 @@
+/* Slim note above the header – scrolls away with the page ------------------ */
+.note {
+  background: var(--maroon-700);
+  color: var(--paper);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.noteInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 38px;
+}
+
+.noteLead,
+.noteLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.noteLinks {
+  display: flex;
+  gap: var(--space-6);
+  list-style: none;
+}
+
+.note svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold-400);
+}
+
+.noteLinks a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Sticky bar ---------------------------------------------------------------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: rgba(248, 242, 231, 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition:
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.scrolled {
+  border-color: var(--line);
+  box-shadow: 0 10px 30px -22px rgba(36, 19, 15, 0.5);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  height: var(--header-h);
+}
+
+.logo {
+  flex-shrink: 0;
+}
+
+.logo img {
+  width: auto;
+  height: 46px;
+}
+
+.navList {
+  display: flex;
+  gap: clamp(1rem, 0.2rem + 1.3vw, 2rem);
+  list-style: none;
+}
+
+.navLink {
+  position: relative;
+  display: block;
+  padding: 8px 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background: var(--brick-600);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.navLink:hover::after,
+.active::after {
+  transform: scaleX(1);
+}
+
+.active {
+  color: var(--maroon-700);
+}
+
+.navIndex,
+.navFoot {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.apply {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 8px 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.apply svg {
+  width: 30px;
+  height: 30px;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--gold-400);
+  color: var(--maroon-950);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.apply:hover {
+  background: var(--maroon-700);
+}
+
+.apply:hover svg {
+  transform: rotate(45deg);
+}
+
+.menuToggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+/* Two-line burger that crosses into an X */
+.burger,
+.burger::before {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.burger {
+  transform: translateY(-3px);
+}
+
+.burger::before {
+  content: '';
+  transform: translateY(6px);
+}
+
+.menuIsOpen .burger {
+  transform: rotate(45deg);
+}
+
+.menuIsOpen .burger::before {
+  transform: rotate(-90deg);
+}
+
+/* Index-page menu ------------------------------------------------------------ */
+@media (max-width: 1099px) {
+  .menuToggle {
+    display: grid;
+  }
+
+  .menuIsOpen {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .nav {
+    /* Absolute, not fixed: the blurred header is its containing block. */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100dvh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-8);
+    padding: var(--space-6) var(--gutter) var(--space-8);
+    background: var(--paper) var(--bricks-dark);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--dur) var(--ease-out),
+      transform var(--dur) var(--ease-out),
+      visibility 0s linear var(--dur);
+  }
+
+  .navOpen {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .navList {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .navLink {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.2rem + 2.4vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .navLink::after {
+    display: none;
+  }
+
+  .active {
+    font-style: italic;
+  }
+
+  .navIndex {
+    display: inline;
+    width: 2ch;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--brick-700);
+  }
+
+  .navFoot {
+    display: grid;
+    gap: var(--space-3);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .navFoot a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .navFoot svg {
+    width: 18px;
+    height: 18px;
+    color: var(--brick-700);
+  }
+}
+
+@media (max-width: 767px) {
+  .hideSm {
+    display: none;
+  }
+
+  .logo img {
+    height: 40px;
+  }
+}
+
+@media (max-width: 479px) {
+  .noteLead span,
+  .noteInner {
+    font-size: 0.75rem;
+  }
+
+  .apply {
+    display: none;
+  }
+}

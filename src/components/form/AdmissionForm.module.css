@@ -1,0 +1,294 @@
+/* Design B form: soft paper controls on a grid. The grid holds the seven
+   fields plus the submit button as its eighth cell, so it tiles evenly:
+   4 × 2 in the hero ticket, 2 × 4 in the contact card, 1 × 8 on phones.
+   Column count follows the form's own width (container query). */
+
+.form {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.grid {
+  display: grid;
+  gap: 14px 16px;
+}
+
+@container (min-width: 440px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.popup .grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container (min-width: 600px) {
+  .popup .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 760px) {
+  .bar .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  align-content: start;
+}
+
+.label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.required {
+  margin-left: 3px;
+  color: var(--brick-700);
+}
+
+.selectWrap {
+  position: relative;
+  display: block;
+}
+
+.control {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.9375rem;
+  -webkit-appearance: none;
+  appearance: none;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.control::placeholder {
+  color: #8a7a72;
+}
+
+select.control {
+  padding-right: 36px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+select.control[data-empty] {
+  color: #8a7a72;
+}
+
+select.control option {
+  color: var(--ink);
+}
+
+.control:hover {
+  border-color: var(--ink-3);
+}
+
+.control:focus {
+  outline: none;
+  border-color: var(--maroon-700);
+  box-shadow: 0 0 0 4px rgba(118, 13, 14, 0.14);
+}
+
+.control:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.control:read-only {
+  background: var(--paper-2);
+  cursor: default;
+}
+
+.chevron {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  transform: translateY(-50%);
+  color: var(--brick-700);
+  pointer-events: none;
+}
+
+.hasError .control {
+  border-color: var(--color-error);
+  background: #fff7f6;
+}
+
+.fieldError {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-error);
+}
+
+/* Submit sits in the last grid cell, aligned with the inputs (below the label line) */
+.submitCell {
+  display: grid;
+  align-content: start;
+  padding-top: calc(0.6875rem * 1.5 + 6px);
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  background: var(--maroon-700);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  transition: background-color var(--dur) var(--ease-out);
+}
+
+.submit svg {
+  width: 17px;
+  height: 17px;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--ink);
+}
+
+.submit:hover:not(:disabled) svg {
+  transform: translate(3px, -3px);
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.spinner {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@container (max-width: 439px) {
+  .submitCell {
+    padding-top: 4px;
+  }
+
+  .submit {
+    height: 52px;
+  }
+}
+
+.live:empty {
+  display: none;
+}
+
+.notice {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1.5px solid;
+  border-radius: var(--radius-md);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.notice > svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.info {
+  background: var(--gold-100);
+  border-color: var(--gold-500);
+  color: #5a4300;
+}
+
+.error {
+  background: #fdf0ef;
+  border-color: var(--color-error);
+  color: #7a1a12;
+}
+
+.noticeTitle {
+  font-weight: 700;
+}
+
+.noticeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: var(--space-2);
+}
+
+.noticeLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.noticeLinks svg {
+  width: 14px;
+  height: 14px;
+}
+
+.privacy {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+/* Success -------------------------------------------------------------------- */
+.success {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+}
+
+.successIcon {
+  width: 52px;
+  height: 52px;
+  color: var(--leaf-700);
+}
+
+.successTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  color: var(--ink);
+}
+
+.textButton {
+  margin-top: var(--space-2);
+  font-weight: 700;
+  color: var(--maroon-700);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -1,0 +1,241 @@
+.voices {
+  background: var(--paper-2) var(--bricks-dark);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.portrait {
+  display: none;
+}
+
+/* The quote ------------------------------------------------------------------ */
+.stage {
+  position: relative;
+  min-width: 0;
+}
+
+/* All quotes share one cell so the block never jumps in height */
+.quotes {
+  display: grid;
+}
+
+.quote {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 600ms var(--ease-out),
+    visibility 0s linear 450ms;
+}
+
+.quoteActive {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 100ms, 100ms, 0s;
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.quote blockquote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 1.3rem + 2.2vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.openMark {
+  display: inline-block;
+  margin-right: 0.08em;
+  font-size: 1.15em;
+  line-height: 0;
+  vertical-align: -0.08em;
+  color: var(--brick-600);
+}
+
+.closeMark {
+  display: inline-block;
+  margin-left: 0.08em;
+  font-size: 1.15em;
+  line-height: 0;
+  vertical-align: -0.08em;
+  color: var(--brick-600);
+}
+
+.quote figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.quote figcaption strong {
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.quote figcaption span {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brick-700);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: var(--space-8);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.arrow:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.count {
+  margin-left: var(--space-3);
+  font-family: var(--font-display);
+  color: var(--ink-3);
+}
+
+.count strong {
+  font-size: 1.75rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* The people ----------------------------------------------------------------- */
+.people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-pill);
+  text-align: left;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--paper-3);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.personText {
+  display: grid;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.personText strong {
+  overflow: hidden;
+  font-size: 1.0625rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.personText span {
+  font-size: 0.875rem;
+  color: var(--ink-3);
+}
+
+.person:hover {
+  border-color: var(--line-strong);
+}
+
+.personActive,
+.personActive:hover {
+  background: var(--card);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.personActive .avatar {
+  background: var(--maroon-700);
+  color: var(--paper);
+}
+
+@media (min-width: 1000px) {
+  .layout {
+    grid-template-columns: 220px minmax(0, 1fr) 270px;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .portrait {
+    display: block;
+  }
+
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 3 / 4.4;
+    object-fit: cover;
+    border-radius: var(--radius-arch);
+    box-shadow: 12px 12px 0 var(--brick-600);
+  }
+
+  .people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--line-strong);
+  }
+}

@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Design B tokens – "The Prospectus".
+   An editorial, print-like language drawn from the school itself: the warm
+   paper of a prospectus, the red brick of both campuses, the maroon of the
+   AAIS wordmark and the green of its tree. Serif display type, arch-framed
+   photographs, hairline rules and numbered chapters.
+   Change the brand block to re-skin the page.
+   ========================================================================== */
+
+:root {
+  /* Brand ---------------------------------------------------------------- */
+  --maroon-950: #2a0607;
+  --maroon-900: #4a0809;
+  --maroon-800: #5f0b0c;
+  --maroon-700: #760d0e; /* primary (logo colour) */
+  --maroon-100: #f3dfd9;
+
+  --brick-700: #a2461f; /* text-safe brick on paper */
+  --brick-600: #b9542b;
+  --brick-500: #cc6a40;
+  --brick-300: #e5a887;
+  --brick-100: #f4dccd;
+
+  --gold-500: #d9a521;
+  --gold-400: #ecbe4b;
+  --gold-200: #f6dc98;
+  --gold-100: #fbf0d0;
+
+  --leaf-900: #142e1e;
+  --leaf-800: #1c4029;
+  --leaf-700: #27573a;
+  --leaf-600: #35744d;
+  --leaf-100: #e2ead6;
+
+  /* Legacy aliases kept for shared components */
+  --green-800: var(--leaf-800);
+  --green-700: var(--leaf-700);
+  --green-600: var(--leaf-600);
+  --green-100: var(--leaf-100);
+
+  /* Neutrals -------------------------------------------------------------- */
+  --ink: #24130f;
+  --ink-2: #57443c;
+  --ink-3: #7d6a61;
+  --line: rgba(36, 19, 15, 0.14);
+  --line-strong: rgba(36, 19, 15, 0.28);
+  --white: #ffffff;
+  --paper: #f8f2e7;
+  --paper-2: #f0e7d7;
+  --paper-3: #e7dbc6;
+  --card: #fffdf8;
+  --charcoal: #1d0e0b;
+
+  /* Semantic -------------------------------------------------------------- */
+  --color-bg: var(--paper);
+  --color-text: var(--ink-2);
+  --color-heading: var(--ink);
+  --color-primary: var(--maroon-700);
+  --color-error: #b42318;
+  --color-focus: var(--gold-500);
+
+  /* Typography ------------------------------------------------------------ */
+  --font-display: 'PT Serif', serif;
+  --font-body: 'Proxima Nova', sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-xl: clamp(1.3125rem, 1.2rem + 0.5vw, 1.625rem);
+  --fs-2xl: clamp(1.625rem, 1.35rem + 1.2vw, 2.375rem);
+  --fs-h2: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --fs-h1: clamp(2.75rem, 1.4rem + 5.4vw, 5.5rem);
+
+  --lh-tight: 1.04;
+  --lh-snug: 1.25;
+  --lh-body: 1.65;
+  --tracking-eyebrow: 0.16em;
+
+  /* Spacing --------------------------------------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --section-y: clamp(4rem, 2.8rem + 6vw, 8rem);
+
+  /* Layout ---------------------------------------------------------------- */
+  --container: 1200px;
+  --container-wide: 1360px;
+  --gutter: clamp(18px, 4.5vw, 40px);
+  --header-h: 76px;
+
+  /* Radius ---------------------------------------------------------------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+  --radius-arch: 999px 999px var(--radius-lg) var(--radius-lg);
+
+  /* Shadow ---------------------------------------------------------------- */
+  --shadow-sm: 0 1px 2px rgba(36, 19, 15, 0.08), 0 2px 8px rgba(36, 19, 15, 0.06);
+  --shadow-md: 0 10px 30px -12px rgba(36, 19, 15, 0.28);
+  --shadow-lg: 0 30px 70px -30px rgba(36, 19, 15, 0.45);
+  --shadow-focus: 0 0 0 3px rgba(217, 165, 33, 0.45);
+
+  /* Brick bond drawn as hairlines (light = on dark bands, dark = on paper) */
+  --bricks-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 .5h72M0 18.5h72M.5 0v18M36.5 18v18' stroke='%23fff' stroke-opacity='.075' fill='none'/%3E%3C/svg%3E");
+  --bricks-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath d='M0 .5h72M0 18.5h72M.5 0v18M36.5 18v18' stroke='%2324130f' stroke-opacity='.06' fill='none'/%3E%3C/svg%3E");
+
+  /* Motion ---------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 800ms;
+
+  /* Z-index --------------------------------------------------------------- */
+  --z-header: 50;
+  --z-floating: 60;
+  --z-drawer: 80;
+  --z-modal: 100;
+}

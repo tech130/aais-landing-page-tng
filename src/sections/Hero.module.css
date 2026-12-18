@@ -1,0 +1,560 @@
+.hero {
+  position: relative;
+  background:
+    radial-gradient(60rem 34rem at 88% 8%, rgba(204, 106, 64, 0.16), transparent 60%),
+    var(--paper) var(--bricks-dark);
+  overflow: hidden;
+}
+
+/* Editorial campus journal palette: dark ink, warm paper and apricot notes. */
+.hero { background: #f8f3e9; }
+.eyebrow svg { background: #182838; }
+.title em { color: #c65f35; }
+.title em::after { background: #f4b56f; height: .16em; }
+.explore { border-bottom: 1px solid #c65f35; padding-bottom: .3rem; color: var(--ink); font-size: .82rem; font-weight: 750; }
+.explore span { color: #c65f35; font-size: 1.1rem; }
+.backArch { background: #c65f35 var(--bricks-light); }
+.card dt { color: #c65f35; }
+.stub { background: #182838 var(--bricks-light); }
+.stubKicker, .stubTitle em { color: #f4b56f; }
+.ticker { background: #182838; }
+
+.cover {
+  display: grid;
+  gap: var(--space-10);
+  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+/* Copy ---------------------------------------------------------------------- */
+.copy {
+  display: grid;
+  align-content: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.eyebrow svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--leaf-700);
+  color: var(--paper);
+}
+
+/* Slides share one grid cell, so the block is as tall as the longest one */
+.headlines {
+  display: grid;
+}
+
+.headline {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 700ms var(--ease-out),
+    visibility 0s linear 500ms;
+}
+
+.headlineActive {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 120ms, 120ms, 0s;
+}
+
+.title {
+  font-size: var(--fs-h1);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.title em {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  color: var(--maroon-700);
+}
+
+/* Hand-drawn underline beneath the accent word */
+.title em::after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  right: -4%;
+  bottom: -0.1em;
+  height: 0.22em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9C40 2 78 12 112 6s58-3 86 2' fill='none' stroke='%23ecbe4b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+}
+
+.lead {
+  max-width: 34ch;
+  font-size: var(--fs-xl);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: var(--ink-3);
+}
+
+.call svg {
+  width: 46px;
+  height: 46px;
+  padding: 13px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.call strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.call:hover svg {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Slide controls ------------------------------------------------------------ */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--line-strong);
+}
+
+.counter {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.counter strong {
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.bars {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  max-width: 260px;
+}
+
+.barBtn {
+  position: relative;
+  flex: 1;
+  height: 24px;
+}
+
+.barBtn::before,
+.barBtn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 3px;
+  background: var(--line-strong);
+}
+
+.barBtn::after {
+  background: var(--maroon-700);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.barActive::after {
+  transform: scaleX(1);
+}
+
+.barActive.barPlaying::after {
+  animation: fill var(--autoplay) linear both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.arrows {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--ink);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+.arrow:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Arch photograph ----------------------------------------------------------- */
+.visual {
+  position: relative;
+  width: min(100%, 520px);
+  margin-inline: auto;
+  padding: 0 0 26px 22px;
+}
+
+.backArch {
+  position: absolute;
+  inset: 26px 22px 0 0;
+  border-radius: var(--radius-arch);
+  background: var(--brick-600) var(--bricks-light);
+}
+
+.arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-arch);
+  background: var(--paper-3);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.photoActive {
+  opacity: 1;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 7s var(--ease-out);
+}
+
+.photoActive img {
+  transform: scale(1);
+}
+
+.card {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 253, 248, 0.72);
+  box-shadow:
+    0 12px 30px -16px rgba(36, 19, 15, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+  backdrop-filter: blur(16px) saturate(145%);
+}
+
+.card div + div {
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line-strong);
+}
+
+.card dt {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brick-700);
+}
+
+.card dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.accred {
+  position: absolute;
+  top: 12%;
+  right: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(29, 14, 11, 0.82);
+  box-shadow:
+    0 12px 30px -16px rgba(36, 19, 15, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  transform: translateX(18%);
+}
+
+.ib {
+  width: 64px;
+  height: 64px;
+}
+
+.cambridge {
+  width: 94px;
+  height: auto;
+  border-radius: 3px;
+}
+
+/* Admission ticket ---------------------------------------------------------- */
+.ticketRow {
+  position: relative;
+  padding-bottom: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+}
+
+.ticket {
+  display: grid;
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+
+.stub {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--maroon-700) var(--bricks-light);
+  color: rgba(248, 242, 231, 0.86);
+}
+
+.stubKicker {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+
+.stubTitle {
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--paper);
+}
+
+.stubTitle em {
+  display: block;
+  color: var(--gold-400);
+}
+
+.stubText {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ticketBody {
+  padding: var(--space-6);
+  min-width: 0;
+}
+
+/* Ticker -------------------------------------------------------------------- */
+.ticker {
+  padding-block: 14px;
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  animation: ticker 40s linear infinite;
+}
+
+.tickerList {
+  display: flex;
+  flex-shrink: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.tickerList li {
+  display: flex;
+  align-items: center;
+}
+
+.tickerList li::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  margin-inline: 28px;
+  border-radius: 2px;
+  background: var(--gold-400);
+  transform: rotate(45deg);
+}
+
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Larger screens ------------------------------------------------------------ */
+@media (min-width: 760px) {
+  .ticket {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+
+  .stub {
+    padding: var(--space-8);
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    border-right: 2px dashed rgba(248, 242, 231, 0.55);
+  }
+
+  /* Punched notches where the stub tears off */
+  .stub::before,
+  .stub::after {
+    content: '';
+    position: absolute;
+    right: -14px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--paper);
+  }
+
+  .stub::before {
+    top: -13px;
+  }
+
+  .stub::after {
+    bottom: -13px;
+    box-shadow: inset 0 6px 8px -6px rgba(36, 19, 15, 0.4);
+  }
+
+  .ticketBody {
+    padding: var(--space-8);
+  }
+}
+
+@media (min-width: 1000px) {
+  .cover {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--space-16);
+  }
+
+  .visual {
+    margin-inline: auto 3%;
+  }
+}
+
+@media (max-width: 999px) {
+  .visual {
+    order: 1;
+    width: min(100%, 420px);
+  }
+
+  .arch {
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (max-width: 479px) {
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .barBtn {
+    height: 44px;
+  }
+
+  .accred {
+    transform: none;
+    padding: 8px;
+  }
+
+  .ib {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cambridge {
+    width: 52px;
+  }
+
+  .card dd {
+    font-size: 1.0625rem;
+  }
+}

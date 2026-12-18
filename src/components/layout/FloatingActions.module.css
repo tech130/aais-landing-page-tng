@@ -1,0 +1,135 @@
+.floating {
+  position: fixed;
+  right: max(18px, calc((100vw - var(--container-wide)) / 2));
+  bottom: 24px;
+  z-index: var(--z-floating);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.toTop,
+.whatsapp {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow: var(--shadow-md);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.toTop {
+  border: 1.5px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-fast),
+    transform var(--dur-fast),
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    visibility 0s linear var(--dur-fast);
+}
+
+.toTop.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+.toTop svg,
+.whatsapp svg {
+  width: 22px;
+  height: 22px;
+}
+
+.toTop:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.whatsapp {
+  background: var(--leaf-600);
+  color: var(--white);
+}
+
+.whatsapp:hover {
+  background: var(--leaf-800);
+  transform: scale(1.06);
+}
+
+.mobileBar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .floating {
+    right: 14px;
+    bottom: 86px;
+  }
+
+  .whatsapp {
+    display: none;
+  }
+
+  /* A floating pill of three quick actions */
+  .mobileBar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: var(--z-floating);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.3fr;
+    gap: 4px;
+    padding: 5px;
+    border-radius: var(--radius-pill);
+    background: var(--ink);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .barItem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--paper);
+  }
+
+  .barItem svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gold-400);
+  }
+
+  .barPrimary {
+    background: var(--gold-400);
+    color: var(--maroon-950);
+  }
+
+  .barPrimary svg {
+    color: inherit;
+  }
+}
+
+@media (max-width: 359px) {
+  .barItem {
+    gap: 4px;
+    font-size: 0.75rem;
+  }
+
+  .barItem svg {
+    width: 16px;
+    height: 16px;
+  }
+}
